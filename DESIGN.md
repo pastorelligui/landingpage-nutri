@@ -32,7 +32,7 @@ Os valores editáveis estão em `styles.css`. A base de espaçamento é de 8 px.
 - Sirva a raiz do projeto em hospedagem estática. A pasta `media/` deve acompanhar `index.html`, `styles.css` e `site.js`.
 - Ative o agendamento preenchendo `bookingNumber` no início de `site.js` com o número oficial no formato `55DDNNNNNNNNN`, somente dígitos. Sem o número, a página mostra o aviso de disponibilidade e os CTAs direcionam para a seção de agendamento.
 - Antes de oferecer atendimento real, confirme o nome e dados profissionais de exibição, incluindo CRN. Adicione foto de Mariana apenas se for fornecida e autorizada.
-- Os vídeos H.264 são mudos e têm quadro-chave a cada oito quadros. Os valores `155svh` e `137svh` de `.film.is-interactive` determinam a distância de rolagem em cada versão. O motor usa a capa em caso de falha, economia de dados ou preferência por movimento reduzido.
+- Os vídeos H.264 são mudos e têm quadro-chave a cada oito quadros. Os valores `155svh` e `150svh` de `.film.is-interactive` determinam a distância de rolagem em cada versão. O motor usa a capa em caso de falha, economia de dados ou preferência por movimento reduzido.
 - Vídeo de [Mikhail Nilov, Pexels](https://www.pexels.com/video/a-young-woman-preparing-a-vegetable-salad-6707706/), recortado para mostrar apenas a preparação. Fraunces e DM Sans são distribuídas com as licenças em `media/`.
 
 ## Verificação de alterações
