@@ -1,864 +1,139 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NutriVida – Saúde e Bem-Estar | Agende sua Consulta</title>
-    
-    <!-- SEO Meta Tags -->
-    <meta name="description" content="Agende sua consulta online com a NutriVida. Nutricionista especializada em reeducação alimentar, emagrecimento e saúde. Transforme sua alimentação.">
-    <meta name="keywords" content="Nutricionista, Agendamento, Saúde, Nutrição Online, Reeducação Alimentar, NutriVida, Dra. Mariana Lopes, Dieta">
-
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
-    
-    <!-- Ícones (Phosphor Icons) -->
-    <script src="https://unpkg.com/@phosphor-icons/web"></script>
-
-    <style>
-        /* ---------------------------------
-         Configurações Globais e Variáveis
-        --------------------------------- */
-        :root {
-            /* Paleta de Cores */
-            --verde-claro: #a8d5ba;
-            --verde-escuro: #3b6f44;
-            --beige-claro: #f9f5ec;
-            --branco: #ffffff;
-            --cinza-texto: #5f5f5f;
-            --preto-titulo: #2c2c2c;
-            
-            /* Tipografia */
-            --font-title: 'Poppins', sans-serif;
-            --font-text: 'Open Sans', sans-serif;
-
-            /* Outros */
-            --header-height: 75px;
-        }
-
-        *,
-        *::before,
-        *::after {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            font-size: 16px;
-        }
-
-        body {
-            font-family: var(--font-text);
-            background-color: var(--branco);
-            color: var(--cinza-texto);
-            line-height: 1.7;
-        }
-
-        img {
-            max-width: 100%;
-            display: block;
-        }
-
-        h1, h2, h3, h4, h5 {
-            font-family: var(--font-title);
-            color: var(--preto-titulo);
-            font-weight: 700;
-        }
-
-        h2 {
-            font-size: 2.5rem;
-            text-align: center;
-            margin-bottom: 3rem;
-            color: var(--verde-escuro);
-        }
-
-        section {
-            padding: 5rem 0;
-            overflow: hidden; /* Para as animações */
-        }
-
-        .container {
-            max-width: 1140px;
-            margin: 0 auto;
-            padding: 0 1.5rem;
-        }
-
-        /* ---------------------------------
-         Botões (CTAs)
-        --------------------------------- */
-        .btn {
-            display: inline-block;
-            background-color: var(--verde-escuro);
-            color: var(--branco);
-            padding: 0.9rem 2.2rem;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 1rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            border: 2px solid var(--verde-escuro);
-            transition: all 0.3s ease;
-        }
-
-        .btn:hover {
-            background-color: #2a5230; /* Um tom mais escuro */
-            border-color: #2a5230;
-            transform: translateY(-3px);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-        }
-
-        .btn-secondary {
-            background-color: var(--branco);
-            color: var(--verde-escuro);
-        }
-         .btn-secondary:hover {
-            background-color: var(--verde-escuro);
-            color: var(--branco);
-         }
-
-        /* ---------------------------------
-         Header e Navegação
-        --------------------------------- */
-        .header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: var(--header-height);
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(8px);
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07);
-            z-index: 1000;
-            transition: all 0.3s ease;
-        }
-
-        .navbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            height: 100%;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 1.5rem;
-        }
-
-        .nav-logo {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            text-decoration: none;
-            font-family: var(--font-title);
-            font-size: 1.5rem;
-            color: var(--verde-escuro);
-            font-weight: 700;
-        }
-        .nav-logo img {
-            height: 35px;
-        }
-
-        .nav-links {
-            display: flex;
-            list-style: none;
-            gap: 2.5rem;
-            align-items: center;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: var(--cinza-texto);
-            font-weight: 600;
-            font-size: 1rem;
-            position: relative;
-            padding-bottom: 5px;
-        }
-        
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 0;
-            height: 2px;
-            background-color: var(--verde-claro);
-            transition: width 0.3s ease;
-        }
-
-        .nav-links a:hover::after,
-        .nav-links a.active::after {
-            width: 100%;
-        }
-
-        .nav-links .btn {
-            font-size: 0.9rem;
-            padding: 0.6rem 1.5rem;
-        }
-
-        .hamburger-btn {
-            display: none;
-            cursor: pointer;
-            background: none;
-            border: none;
-            font-size: 2.2rem;
-            color: var(--verde-escuro);
-        }
-
-        /* ---------------------------------
-         Seção Hero (#inicio)
-        --------------------------------- */
-        #inicio {
-            display: flex;
-            align-items: center;
-            justify-content: flex-start;
-            min-height: 100vh;
-            padding-top: var(--header-height);
-            background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), 
-                        url('https://images.unsplash.com/photo-1605296867304-46d5465a13f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80') 
-                        no-repeat center center/cover;
-            color: white;
-        }
-
-        .hero-content {
-            max-width: 650px;
-        }
-
-        .hero-content h1 {
-            font-size: 3.5rem;
-            color: white;
-            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
-            margin-bottom: 1.5rem;
-            line-height: 1.2;
-        }
-        
-        .hero-content p {
-            font-size: 1.25rem;
-            margin-bottom: 2.5rem;
-            color: #f0f0f0;
-            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
-        }
-
-        .hero-content .btn {
-            font-size: 1.1rem;
-            padding: 1rem 2.5rem;
-            background-color: var(--verde-claro);
-            color: var(--verde-escuro);
-            border-color: var(--verde-claro);
-            font-weight: 700;
-        }
-        .hero-content .btn:hover {
-            background-color: var(--branco);
-            border-color: var(--branco);
-            color: var(--verde-escuro);
-        }
-
-        /* ---------------------------------
-         Seção Benefícios (#beneficios)
-        --------------------------------- */
-        #beneficios {
-            background-color: var(--beige-claro);
-        }
-        
-        .benefits-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
-        }
-
-        .benefit-card {
-            background: var(--branco);
-            padding: 2.5rem 2rem;
-            border-radius: 12px;
-            text-align: center;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        .benefit-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
-        }
-
-        .benefit-card .icon {
-            font-size: 3.5rem;
-            margin-bottom: 1.5rem;
-        }
-        
-        .benefit-card h3 {
-            font-size: 1.5rem;
-            color: var(--verde-escuro);
-            margin-bottom: 0.5rem;
-        }
-
-        /* ---------------------------------
-         Seção Sobre (#sobre)
-        --------------------------------- */
-        .about-content {
-            display: grid;
-            grid-template-columns: 1fr 1.2fr;
-            gap: 3rem;
-            align-items: center;
-        }
-
-        .about-image img {
-            width: 100%;
-            height: 500px;
-            object-fit: cover;
-            border-radius: 12px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-        }
-
-        .about-text h3 {
-            font-size: 1.8rem;
-            color: var(--preto-titulo);
-            margin-bottom: 1rem;
-        }
-        
-        .about-text p {
-            font-size: 1.1rem;
-            margin-bottom: 2rem;
-        }
-        
-        .about-text .btn {
-            font-size: 1rem;
-        }
-
-        /* ---------------------------------
-         Seção Depoimentos (#depoimentos)
-        --------------------------------- */
-        #depoimentos {
-            background-color: var(--verde-claro);
-        }
-        
-        #depoimentos h2 {
-            color: var(--verde-escuro);
-        }
-
-        .testimonials-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
-        }
-
-        .testimonial-card {
-            background: var(--branco);
-            padding: 2rem;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
-        }
-
-        .testimonial-card .stars {
-            color: #ffc107; /* Amarelo estrela */
-            font-size: 1.2rem;
-            margin-bottom: 1rem;
-        }
-        
-        .testimonial-card .quote {
-            font-style: italic;
-            font-size: 1.05rem;
-            margin-bottom: 1rem;
-        }
-        
-        .testimonial-card .author {
-            font-weight: 700;
-            color: var(--verde-escuro);
-        }
-
-        /* ---------------------------------
-         Seção Agendamento (#agende)
-        --------------------------------- */
-        .form-container {
-            max-width: 700px;
-            margin: 0 auto;
-            padding: 3rem;
-            background: var(--branco);
-            border-radius: 12px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
-            border: 1px solid #eee;
-        }
-
-        #agende p {
-            text-align: center;
-            font-size: 1.1rem;
-            margin-bottom: 2rem;
-            margin-top: -2rem;
-        }
-
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-        
-        .form-group label {
-            display: block;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-            color: var(--preto-titulo);
-        }
-
-        .form-group input,
-        .form-group select {
-            width: 100%;
-            padding: 0.9rem 1rem;
-            border-radius: 8px;
-            border: 1px solid #ccc;
-            background: #fcfcfc;
-            font-family: var(--font-text);
-            font-size: 1rem;
-        }
-        
-        .form-group input:focus,
-        .form-group select:focus {
-            outline: none;
-            border-color: var(--verde-claro);
-            box-shadow: 0 0 0 3px rgba(168, 213, 186, 0.5);
-        }
-
-        .form-container .btn {
-            width: 100%;
-            font-size: 1.1rem;
-            padding: 1rem;
-        }
-
-        /* ---------------------------------
-         Rodapé (Footer)
-        --------------------------------- */
-        .footer {
-            background: var(--verde-escuro);
-            color: var(--beige-claro);
-            padding: 4rem 0 2rem;
-            text-align: center;
-        }
-
-        .footer .container {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 1.5rem;
-        }
-
-        .footer-logo {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            text-decoration: none;
-            font-family: var(--font-title);
-            font-size: 1.5rem;
-            color: var(--branco);
-            font-weight: 700;
-        }
-        .footer-logo img {
-            height: 35px;
-            filter: brightness(0) invert(1) opacity(0.9);
-        }
-
-        .footer p {
-            font-size: 0.9rem;
-            color: var(--verde-claro);
-        }
-
-        .social-links {
-            display: flex;
-            gap: 1.5rem;
-        }
-
-        .social-links a {
-            color: var(--branco);
-            font-size: 1.8rem;
-            text-decoration: none;
-            transition: color 0.3s ease, transform 0.3s ease;
-        }
-
-        .social-links a:hover {
-            color: var(--verde-claro);
-            transform: translateY(-3px);
-        }
-
-        /* ---------------------------------
-         Animação de Scroll (Fade-in)
-        --------------------------------- */
-        .fade-in {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-        }
-
-        .fade-in.is-visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* ---------------------------------
-         Responsividade
-        --------------------------------- */
-
-        /* Tablet */
-        @media (max-width: 992px) {
-            h2 {
-                font-size: 2.2rem;
-            }
-            
-            .benefits-grid,
-            .testimonials-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .about-content {
-                grid-template-columns: 1fr;
-                text-align: center;
-            }
-            .about-image {
-                max-width: 500px;
-                margin: 0 auto;
-            }
-            
-            .hero-content {
-                max-width: 90%;
-            }
-        }
-
-        /* Mobile */
-        @media (max-width: 768px) {
-            :root {
-                --header-height: 65px;
-            }
-            
-            section {
-                 padding: 3rem 0;
-            }
-
-            .hamburger-btn {
-                display: block;
-                z-index: 1001;
-            }
-
-            .nav-links {
-                position: fixed;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 100vh;
-                background: var(--branco);
-                flex-direction: column;
-                justify-content: center;
-                align-items: center;
-                gap: 2rem;
-                
-                /* Animação do menu */
-                transform: translateX(100%);
-                opacity: 0;
-                visibility: hidden;
-                transition: transform 0.4s ease, opacity 0.4s ease, visibility 0.4s;
-            }
-
-            .nav-links.is-active {
-                transform: translateX(0);
-                opacity: 1;
-                visibility: visible;
-            }
-
-            .nav-links a {
-                font-size: 1.5rem;
-                color: var(--verde-escuro);
-            }
-            .nav-links .btn {
-                font-size: 1.2rem;
-                padding: 0.8rem 2rem;
-            }
-
-            .hero-content {
-                justify-content: center;
-                text-align: center;
-                padding-top: 0;
-            }
-            .hero-content h1 {
-                font-size: 2.8rem;
-            }
-            .hero-content p {
-                font-size: 1.1rem;
-            }
-            
-            .form-container {
-                padding: 2rem 1.5rem;
-            }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f6f4eb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#191e17" media="(prefers-color-scheme: dark)">
+  <title>NutriVida — Nutrição que cabe na sua rotina</title>
+  <meta name="description" content="Conheça a consulta nutricional online da NutriVida com Mariana Lopes. Veja como funciona o atendimento e tire suas dúvidas antes de agendar.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="NutriVida — Nutrição que cabe na sua rotina">
+  <meta property="og:description" content="Atendimento nutricional online com orientações pensadas para a sua rotina.">
+  <link rel="icon" href="media/nutrivida.png" type="image/png">
+  <link rel="preload" href="media/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
 </head>
 <body>
+  <a class="skip" href="#inicio">Pular para o conteúdo</a>
+  <header class="masthead frame">
+    <a class="wordmark" href="#inicio">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>NutriVida<span class="brand-dot">.</span></span>
+    </a>
+    <nav aria-label="Navegação principal">
+      <a href="#beneficios">A consulta</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <a class="button button-outline" href="#agende" data-contact data-cta>Agendar<span class="arrow" aria-hidden="true">↗</span></a>
+  </header>
 
-    <!-- ======================= HEADER ======================= -->
-    <header class="header">
-        <nav class="navbar">
-            <a href="#inicio" class="nav-logo">
-                <img src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png" 
-                     alt="Logo NutriVida"
-                     onerror="this.onerror=null;this.src='https://placehold.co/100x100/a8d5ba/3b6f44?text=NV';">
-                NutriVida
-            </a>
-
-            <ul class="nav-links" id="nav-links">
-                <li><a href="#inicio" class="nav-link">Início</a></li>
-                <li><a href="#beneficios" class="nav-link">Benefícios</a></li>
-                <li><a href="#sobre" class="nav-link">Sobre</a></li>
-                <li><a href="#agende" class="nav-link">Agende</a></li>
-                <li><a href="#agende" class="btn btn-secondary">Agendar Agora</a></li>
-            </ul>
-
-            <button class="hamburger-btn" id="hamburger-btn" aria-label="Abrir menu">
-                <i class="ph ph-list"></i>
-            </button>
-        </nav>
-    </header>
-
-    <main>
-
-        <!-- ======================= HERO ======================= -->
-        <section id="inicio">
-            <div class="container hero-content fade-in">
-                <h1>Transforme sua alimentação, transforme sua vida.</h1>
-                <p>Consultas nutricionais personalizadas para o seu estilo de vida.</p>
-                <a href="https://wa.me/5599999999999?text=Olá!%20Gostaria%20de%20agendar%20uma%20consulta%20de%20nutrição." 
-                   target="_blank" 
-                   class="btn">
-                   Agendar Consulta pelo WhatsApp
-                </a>
-            </div>
-        </section>
-
-        <!-- ======================= BENEFÍCIOS ======================= -->
-        <section id="beneficios">
-            <div class="container">
-                <h2 class="fade-in">Por que cuidar da sua alimentação com a NutriVida?</h2>
-                
-                <div class="benefits-grid">
-                    <div class="benefit-card fade-in" style="transition-delay: 100ms;">
-                        <div class="icon">🥗</div>
-                        <h3>Planos Personalizados</h3>
-                        <p>Dietas e planos alimentares criados sob medida para os seus objetivos, rotina e preferências.</p>
-                    </div>
-
-                    <div class="benefit-card fade-in" style="transition-delay: 200ms;">
-                        <div class="icon">💪</div>
-                        <h3>Acompanhamento Contínuo</h3>
-                        <p>Suporte e ajustes constantes para garantir que você esteja sempre motivado e no caminho certo.</p>
-                    </div>
-
-                    <div class="benefit-card fade-in" style="transition-delay: 300ms;">
-                        <div class="icon">🌍</div>
-                        <h3>Consultas Online</h3>
-                        <p>Atendimento nutricional de qualidade no conforto da sua casa, em qualquer lugar do mundo.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ======================= SOBRE A NUTRICIONISTA ======================= -->
-        <section id="sobre">
-            <div class="container about-content">
-                <div class="about-image fade-in">
-                    <img src="https://images.unsplash.com/photo-1588776814546-84d6b9e6c7d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
-                         alt="Dra. Mariana Lopes, Nutricionista"
-                         onerror="this.onerror=null;this.src='https://placehold.co/600x500/a8d5ba/f9f5ec?text=Dra.+Mariana+Lopes';">
-                </div>
-                <div class="about-text fade-in" style="transition-delay: 150ms;">
-                    <h2>Sobre a Nutricionista</h2>
-                    <h3>Dra. Mariana Lopes</h3>
-                    <p>
-                        Nutricionista especializada em comportamento alimentar e reeducação nutricional.
-                        Com mais de 8 anos de experiência, ajudo pessoas a conquistarem uma relação mais saudável e equilibrada com a comida, sem dietas restritivas e com foco no bem-estar.
-                    </p>
-                    <a href="https://wa.me/5599999999999?text=Olá%20Dra.%20Mariana!%20Gostaria%20de%20saber%20mais%20sobre%20as%20consultas." 
-                       target="_blank" 
-                       class="btn">
-                       Falar com a Dra. Mariana
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <!-- ======================= DEPOIMENTOS ======================= -->
-        <section id="depoimentos">
-            <div class="container">
-                <h2 class="fade-in">O que meus pacientes dizem</h2>
-                <div class="testimonials-grid">
-                    
-                    <div class="testimonial-card fade-in" style="transition-delay: 100ms;">
-                        <div class="stars">⭐⭐⭐⭐⭐</div>
-                        <p class="quote">“Em 3 meses com a Dra. Mariana, mudei completamente minha alimentação e disposição! Recomendo muito.”</p>
-                        <p class="author">— Camila S.</p>
-                    </div>
-                    
-                    <div class="testimonial-card fade-in" style="transition-delay: 200ms;">
-                        <div class="stars">⭐⭐⭐⭐⭐</div>
-                        <p class="quote">“O acompanhamento online foi perfeito para minha rotina. Muito atenciosa e profissional.”</p>
-                        <p class="author">— Ricardo M.</p>
-                    </div>
-
-                    <div class="testimonial-card fade-in" style="transition-delay: 300ms;">
-                        <div class="stars">⭐⭐⭐⭐⭐</div>
-                        <p class="quote">“Consegui atingir meu objetivo de performance esportiva com o plano personalizado. Incrível!”</p>
-                        <p class="author">— Juliana F.</p>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- ======================= AGENDAMENTO ======================= -->
-        <section id="agende">
-            <div class="container">
-                <h2 class="fade-in">Agende sua consulta agora</h2>
-                <p class="fade-in">Preencha seus dados e nossa equipe entrará em contato via WhatsApp.</p>
-                
-                <div class="form-container fade-in">
-                    <form id="schedule-form">
-                        <div class="form-group">
-                            <label for="nome">Nome Completo</label>
-                            <input type="text" id="nome" name="nome" required>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label for="email">E-mail</label>
-                            <input type="email" id="email" name="email" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="telefone">Telefone (WhatsApp)</label>
-                            <input type="tel" id="telefone" name="telefone" placeholder="(XX) XXXXX-XXXX" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="objetivo">Principal Objetivo</label>
-                            <select id="objetivo" name="objetivo" required>
-                                <option value="" disabled selected>Selecione um objetivo...</option>
-                                <option value="Emagrecimento">Emagrecimento</option>
-                                <option value="Reeducação Alimentar">Reeducação Alimentar</option>
-                                <option value="Performance Esportiva">Performance Esportiva</option>
-                                <option value="Saúde e Bem-Estar">Saúde e Bem-Estar</option>
-                                <option value="Outro">Outro</option>
-                            </select>
-                        </div>
-                        
-                        <button type="submit" class="btn">
-                            Enviar e Agendar Consulta
-                        </button>
-                    </form>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- ======================= RODAPÉ ======================= -->
-    <footer class="footer">
-        <div class="container">
-            <a href="#inicio" class="footer-logo">
-                <img src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png" 
-                     alt="Logo NutriVida"
-                     onerror="this.onerror=null;this.src='https://placehold.co/100x100/a8d5ba/3b6f44?text=NV';">
-                NutriVida
-            </a>
-            <p>&copy; 2025 NutriVida – Todos os direitos reservados.</p>
-            <p>Siga-nos: @nutrividasaude</p>
-            
-            <div class="social-links">
-                <a href="https://instagram.com" target="_blank" aria-label="Instagram">
-                    <i class="ph ph-instagram-logo"></i>
-                </a>
-                <a href="https://wa.me/5599999999999" target="_blank" aria-label="WhatsApp">
-                    <i class="ph ph-whatsapp-logo"></i>
-                </a>
-            </div>
+  <main>
+    <section class="hero frame" id="inicio" aria-labelledby="titulo">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> Consulta nutricional online</p>
+        <h1 id="titulo">Nutrição que<br> cabe na sua <em>rotina.</em></h1>
+        <p class="hero-description">Conte como você come hoje e descubra o que dá para ajustar com os alimentos de que você gosta.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#agende" data-contact data-cta="principal">Agendar consulta <span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="text-link" href="#beneficios">Como funciona <span aria-hidden="true">↓</span></a>
         </div>
-    </footer>
+      </div>
+      <figure class="hero-photo">
+        <img src="media/mesa.webp" srcset="media/mesa-mobile.webp 640w, media/mesa.webp 1280w" sizes="(max-width: 759px) 94vw, (max-width: 1400px) 48vw, 680px" width="1280" height="854" fetchpriority="high" alt="Prato com arroz, feijão, abóbora assada e salada sobre tecido verde">
+      </figure>
+    </section>
 
+    <section class="consultation frame" id="beneficios" aria-labelledby="consulta">
+      <div class="consultation-intro">
+        <p class="eyebrow"><span></span> Como funciona</p>
+        <h2 id="consulta">A consulta começa com o seu dia a dia.</h2>
+        <p>O que você gosta de comer, quanto tempo tem para cozinhar e como são as refeições fora de casa ajudam a definir por onde começar.</p>
+      </div>
+      <ol class="consultation-steps">
+        <li><div><h3>Conversa sobre sua rotina</h3><p>Você conta o que motivou a consulta, como costuma se alimentar e o que gostaria de mudar.</p></div></li>
+        <li><div><h3>Orientações para o dia a dia</h3><p>Vocês combinam ajustes e opções de refeições que façam sentido para seus horários e preferências.</p></div></li>
+        <li><div><h3>Ajustes no acompanhamento</h3><p>Nos retornos, vocês conversam sobre o que funcionou e o que precisa mudar na prática.</p></div></li>
+      </ol>
+    </section>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
+    <section class="film" data-scroll-film aria-labelledby="filme">
+      <div class="film-stage">
+        <div class="film-image" aria-hidden="true">
+          <img src="media/preparo.webp" width="896" height="504" loading="lazy" alt="">
+          <video playsinline muted preload="none" data-desktop="media/preparo.mp4" data-mobile="media/preparo-mobile.mp4"></video>
+        </div>
+        <div class="film-inner frame">
+          <div class="film-copy">
+            <p class="eyebrow"><span></span> Alimentação na prática</p>
+            <h2 id="filme">O plano vai para a cozinha com você.</h2>
+            <p>Converse sobre compras, preparo e refeições fora de casa. A consulta ajuda a pensar em opções para os dias tranquilos e para os dias corridos.</p>
+          </div>
+          <div class="film-meter" aria-hidden="true"><span></span></div>
+        </div>
+      </div>
+    </section>
 
-            // --- Funcionalidade do Menu Hamburger ---
-            const hamburgerBtn = document.getElementById('hamburger-btn');
-            const navLinks = document.getElementById('nav-links');
-            const navLinkItems = document.querySelectorAll('.nav-link');
-            const hamburgerIcon = hamburgerBtn.querySelector('i');
+    <section class="about frame" id="sobre" aria-labelledby="mariana">
+      <figure class="about-photo">
+        <img src="media/caderno.webp" width="900" height="720" loading="lazy" decoding="async" alt="Caderno aberto e ingredientes sobre uma mesa de madeira clara">
+      </figure>
+      <div class="about-copy">
+        <p class="eyebrow"><span></span> Quem atende</p>
+        <h2 id="mariana">Mariana Lopes.</h2>
+        <p class="about-role">Nutricionista · Atendimento online</p>
+        <p>Na NutriVida, Mariana acompanha pessoas que querem reorganizar a alimentação. A conversa parte da sua relação com a comida e das escolhas que você já faz no dia a dia.</p>
+        <a class="text-link" href="#agende" data-contact data-cta>Falar com a NutriVida <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
 
-            hamburgerBtn.addEventListener('click', () => {
-                navLinks.classList.toggle('is-active');
-                
-                if (navLinks.classList.contains('is-active')) {
-                    hamburgerIcon.className = 'ph ph-x';
-                    document.body.style.overflow = 'hidden';
-                } else {
-                    hamburgerIcon.className = 'ph ph-list';
-                    document.body.style.overflow = 'auto';
-                }
-            });
+    <section class="faq frame" id="duvidas" aria-labelledby="perguntas">
+      <div>
+        <p class="eyebrow"><span></span> Antes de marcar</p>
+        <h2 id="perguntas">Dúvidas sobre a consulta.</h2>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>Como funciona a consulta online?</summary>
+          <p>O atendimento é por videochamada. Ao agendar, confirme o horário e como acessar o link da consulta.</p>
+        </details>
+        <details>
+          <summary>Preciso separar exames?</summary>
+          <p>Se você já tem exames recentes ou orientações de outro profissional, mencione isso na primeira conversa. A nutricionista pode orientar o que é relevante para o atendimento.</p>
+        </details>
+        <details>
+          <summary>Como consulto valores e horários?</summary>
+          <p>Você pode perguntar sobre horários disponíveis, valor da consulta e opções de retorno pelo canal de agendamento.</p>
+        </details>
+      </div>
+    </section>
 
-            // Fecha o menu ao clicar em um link
-            navLinkItems.forEach(link => {
-                link.addEventListener('click', () => {
-                    if (navLinks.classList.contains('is-active')) {
-                        navLinks.classList.remove('is-active');
-                        hamburgerIcon.className = 'ph ph-list';
-                        document.body.style.overflow = 'auto';
-                    }
-                });
-            });
+    <section class="booking frame" id="agende" aria-labelledby="agendamento">
+      <div>
+        <p class="eyebrow"><span></span> Agendamento</p>
+        <h2 id="agendamento">Vamos conversar?</h2>
+      </div>
+      <div>
+        <p>Consulte horários e tire suas dúvidas antes de marcar a consulta.</p>
+        <a class="button button-light" href="#agende" data-booking-button data-contact data-cta hidden>Consultar pelo WhatsApp <span class="arrow" aria-hidden="true">↗</span></a>
+        <p class="booking-status" data-booking-status>O WhatsApp de agendamento será disponibilizado em breve.</p>
+      </div>
+    </section>
+  </main>
 
-            // --- Animação de Scroll (Fade-in) ---
-            const fadeElements = document.querySelectorAll('.fade-in');
-            
-            if ('IntersectionObserver' in window) {
-                const observer = new IntersectionObserver((entries) => {
-                    entries.forEach(entry => {
-                        if (entry.isIntersecting) {
-                            entry.target.classList.add('is-visible');
-                            observer.unobserve(entry.target);
-                        }
-                    });
-                }, {
-                    threshold: 0.1
-                });
-
-                fadeElements.forEach(el => {
-                    observer.observe(el);
-                });
-            } else {
-                fadeElements.forEach(el => el.classList.add('is-visible'));
-            }
-
-            // --- Manipulador do Formulário para WhatsApp ---
-            const form = document.getElementById('schedule-form');
-            form.addEventListener('submit', function(e) {
-                e.preventDefault();
-                
-                // Pegar os dados dos campos
-                const nome = document.getElementById('nome').value;
-                const email = document.getElementById('email').value;
-                const telefone = document.getElementById('telefone').value;
-                const objetivo = document.getElementById('objetivo').value;
-
-                // Número de WhatsApp para onde enviar (substitua)
-                const baseNumber = "5599999999999"; 
-                
-                // Montar a mensagem
-                let message = `Olá! Gostaria de agendar uma consulta de nutrição.\n\n`;
-                message += `*Nome:* ${nome}\n`;
-                message += `*E-mail:* ${email}\n`;
-                message += `*Telefone:* ${telefone}\n`;
-                message += `*Objetivo:* ${objetivo}`;
-
-                // Criar a URL do WhatsApp
-                const whatsappUrl = `https://wa.me/${baseNumber}?text=${encodeURIComponent(message)}`;
-                
-                // Abrir o WhatsApp em uma nova aba
-                window.open(whatsappUrl, '_blank');
-            });
-
-        });
-    </script>
-
+  <footer class="footer frame">
+    <div>
+      <a class="wordmark" href="#inicio"><span class="brand-mark" aria-hidden="true"></span><span>NutriVida<span class="brand-dot">.</span></span></a>
+      <p>Nutrição online com Mariana Lopes.</p>
+    </div>
+    <div class="footer-links">
+      <a href="https://www.pexels.com/video/a-young-woman-preparing-a-vegetable-salad-6707706/">Vídeo por Mikhail Nilov, Pexels</a>
+      <a href="#inicio">Voltar ao topo <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
 </body>
 </html>
